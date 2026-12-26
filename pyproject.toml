@@ -1,0 +1,55 @@
+[project]
+name = "db-sentinel"
+version = "1.0.0"
+description = "DB Sentinel - 企业数据库实例资产管理与运维平台"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "Django>=5.2,<5.3",
+    "djangorestframework>=3.16,<3.17",
+    "django-filter>=25.1",
+    "drf-spectacular>=0.28",
+    "celery[redis]>=5.5,<6",
+    "redis>=5.0",
+    "psycopg[binary]>=3.2,<4",
+    "pymysql>=1.1,<2",
+    "cryptography>=44",
+    "python-dotenv>=1.1",
+    "gunicorn>=23",
+    "whitenoise>=6.8",
+    "tzdata>=2024.1",
+    "drf-spectacular-sidecar>=2026.10.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-django>=4.10",
+    "pytest-cov>=6",
+    "requests>=2.32",
+    "ruff>=0.11",
+]
+
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple/"
+default = true
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "DJ"]
+ignore = ["E501", "B008", "DJ001"]
+
+[tool.coverage.run]
+source = ["apps", "common"]
+omit = ["*/migrations/*", "*/admin.py"]

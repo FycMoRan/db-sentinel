@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="数据库实例管理系统">
+  <title>数据库实例管理系统</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'web/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'web/app.css' %}">
+</head>
+<body>
+  <!-- 登录页 -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M10 12c0-3.3 6.3-6 14-6s14 2.7 14 6-6.3 6-14 6-14-2.7-14-6Z" fill="currentColor"/>
+              <path d="M10 12v10c0 3.3 6.3 6 14 6s14-2.7 14-6V12" fill="none" stroke="currentColor" stroke-width="3" opacity=".75"/>
+              <path d="M10 22v10c0 3.3 6.3 6 14 6s14-2.7 14-6V22" fill="none" stroke="currentColor" stroke-width="3" opacity=".45"/>
+            </svg>
+          </div>
+          <div>
+            <h1>数据库实例管理系统</h1>
+            <span>DB Sentinel</span>
+          </div>
+        </div>
+
+        <div class="login-card-head">
+          <h2>账号登录</h2>
+        </div>
+
+        <form id="login-form" autocomplete="on" novalidate>
+          <div class="field">
+            <label for="login-username">用户名</label>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 5v1h14v-1c0-3-3-5-7-5Z"/></svg>
+              <input id="login-username" name="username" type="text" autocomplete="username" placeholder="请输入用户名" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="login-password">密码</label>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10h-1V8a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V8Z"/></svg>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+            </div>
+          </div>
+          <div id="login-error" class="form-error" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">登录</button>
+        </form>
+
+        <p class="login-foot"><a href="/api/docs/" target="_blank" rel="noreferrer">接口文档</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 控制台 -->
+  <div id="app-shell" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M10 12c0-3.3 6.3-6 14-6s14 2.7 14 6-6.3 6-14 6-14-2.7-14-6Z" fill="currentColor"/>
+            <path d="M10 12v10c0 3.3 6.3 6 14 6s14-2.7 14-6V12" fill="none" stroke="currentColor" stroke-width="3" opacity=".72"/>
+            <path d="M10 22v10c0 3.3 6.3 6 14 6s14-2.7 14-6V22" fill="none" stroke="currentColor" stroke-width="3" opacity=".42"/>
+          </svg>
+        </div>
+        <div>
+          <strong>DB Sentinel</strong>
+          <span>数据库实例管理系统</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="主导航">
+        <p class="nav-section">资产管理</p>
+        <a href="#/dashboard" class="nav-link" data-route="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>首页</span>
+        </a>
+        <a href="#/departments" class="nav-link" data-route="departments">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h.01M12 10h.01M16 10h.01M8 13h.01M12 13h.01M16 13h.01"/></svg>
+          <span>部门</span>
+        </a>
+        <a href="#/clusters" class="nav-link" data-route="clusters">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+          <span>集群</span>
+        </a>
+        <a href="#/instances" class="nav-link" data-route="instances">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>
+          <span>数据库实例</span>
+        </a>
+
+        <p class="nav-section">凭证与任务</p>
+        <a href="#/credentials" class="nav-link" data-route="credentials" data-permission="manage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M13 10l2 2"/></svg>
+          <span>凭证与轮换</span>
+        </a>
+        <a href="#/rotations" class="nav-link" data-route="rotations" data-permission="manage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-5V2M4 17h5v5"/><path d="M5.5 9a7 7 0 0 1 11.8-2L20 7M18.5 15a7 7 0 0 1-11.8 2L4 17"/></svg>
+          <span>轮换记录</span>
+        </a>
+        <a href="#/statistics" class="nav-link" data-route="statistics">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>每日统计</span>
+        </a>
+        <a href="#/connectivity" class="nav-link" data-route="connectivity">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>
+          <span>探测记录</span>
+        </a>
+
+        <p class="nav-section">监控与日志</p>
+        <a href="#/requests" class="nav-link" data-route="requests">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>请求监控</span>
+        </a>
+        <a href="#/evaluations" class="nav-link" data-route="evaluations" data-permission="admin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>系统评测</span>
+        </a>
+        <a href="#/audits" class="nav-link" data-route="audits" data-permission="manage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg>
+          <span>操作审计</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a href="/api/docs/" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 0-4 4V4Z"/><path d="M5 20a4 4 0 0 1 4-4h10"/></svg>
+          <span>接口文档</span>
+        </a>
+        <a href="/admin/" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          <span>后台管理</span>
+        </a>
+        <p>DB Sentinel v1.0.0</p>
+      </div>
+    </aside>
+
+    <div id="sidebar-overlay" class="sidebar-overlay" hidden></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="打开导航">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1 id="page-title">首页</h1>
+          <p id="page-subtitle">资产与任务概览</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="refresh-page" class="icon-button" type="button" title="刷新当前页" aria-label="刷新当前页">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg>
+          </button>
+          <div class="user-chip">
+            <span class="user-avatar" id="user-avatar">A</span>
+            <span class="user-meta">
+              <strong id="user-name">—</strong>
+              <small id="user-role">—</small>
+            </span>
+          </div>
+          <button id="logout-button" class="btn btn-ghost btn-small" type="button">退出</button>
+        </div>
+      </header>
+      <main id="view" class="view" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <div id="modal-root" class="modal-root" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">标题</h2>
+          <p id="modal-subtitle"></p>
+        </div>
+        <button type="button" class="icon-button" data-modal-close aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <form id="modal-form" novalidate>
+        <div id="modal-body" class="modal-body"></div>
+        <div id="modal-error" class="form-error" hidden></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-modal-close>取消</button>
+          <button type="submit" class="btn btn-primary" id="modal-submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="{% static 'web/app.js' %}" defer></script>
+</body>
+</html>
